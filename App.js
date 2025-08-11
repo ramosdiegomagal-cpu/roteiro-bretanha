@@ -9,7 +9,7 @@ const tripData = [
 ];
 
 const MapEmbed = ({ origin, destination, mode }) => {
-  const apiKey = process.env.REACT_APP_GOOGLE_MAPS_KEY || 'YOUR_API_KEY';
+  const apiKey = process.env.REACT_APP_GOOGLE_MAPS_KEY || process.env.REACT_APP_GOOGLE_MAPS_KEY ;
   const url = `https://www.google.com/maps/embed/v1/directions?key=${apiKey}&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&mode=${mode}`;
   return <iframe title={`${destination}-${mode}`} width="100%" height="300" loading="lazy" allowFullScreen src={url} />;
 };
